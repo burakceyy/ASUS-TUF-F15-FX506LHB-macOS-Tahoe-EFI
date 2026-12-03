@@ -66,6 +66,9 @@ Before booting, configure the following settings in BIOS (`F2` at startup):
    * Open `EFI/OC/config.plist` with [ProperTree](https://github.com/corpnewt/propertree) or OpenCore Configurator and fill in `PlatformInfo > Generic` (`SystemSerialNumber`, `MLB`, `SystemUUID`, and `ROM`).
 2. **Reset NVRAM** on first boot from the OpenCore boot picker.
 
+### Roadmap / Upcoming Updates
+* **Stock MediaTek MT7921 Wi-Fi & Bluetooth Support:** While this release is configured for the upgraded **Intel AX210** card, native macOS Tahoe drivers for the stock **MediaTek MT7921** card (such as [AirportMtkWlan](https://github.com/Arxusion/AirportMtkWlan) and [SimpleMtkBtFw](https://github.com/laobamac/SimpleMtkBtFw)) are now available. Support for stock MT7921 hardware is planned for a future release.
+
 ### Credits
 * [Acidanthera](https://github.com/acidanthera) for OpenCore and core kexts (`Lilu`, `VirtualSMC`, `WhateverGreen`, etc.).
 * [OpenIntelWireless](https://github.com/OpenIntelWireless) for `AirportItlwm` and Intel Bluetooth kexts.
@@ -129,6 +132,9 @@ Kurulum öncesi BIOS (`F2` tuşu) üzerinden şu ayarların yapıldığından em
 * **Secure Boot:** `Disabled`
 * **VT-d:** `Disabled`
 * **SATA Mode:** `AHCI`
+
+### Yol Haritası / Gelecek Güncellemeler
+* **Stok MediaTek MT7921 Wi-Fi ve Bluetooth Desteği:** Mevcut sürüm yükseltilmiş **Intel AX210** kartı için yapılandırılmış olsa da, cihazın fabrika çıkışlı **MediaTek MT7921** kartı için macOS Tahoe uyumlu yerel sürücüler ([AirportMtkWlan](https://github.com/Arxusion/AirportMtkWlan) ve [SimpleMtkBtFw](https://github.com/laobamac/SimpleMtkBtFw)) yayınlanmıştır. Kart değiştirmeyen kullanıcılar için stok MT7921 desteği gelecek sürümlerde eklenecektir.
 
 ### Kurulum Sonrası Adımlar (Zorunlu!)
 1. **Kendi SMBIOS Seri Numaralarınızı Üretin:**

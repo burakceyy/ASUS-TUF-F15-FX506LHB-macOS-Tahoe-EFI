@@ -63,7 +63,7 @@ Before booting, configure the following settings in BIOS (`F2` at startup):
 ### Post-Installation (Mandatory!)
 1. **Generate Unique SMBIOS Serials:**
    * Download [GenSMBIOS](https://github.com/corpnewt/gensmbios) and generate serial numbers for **`MacBookPro16,2`**.
-   * Open `EFI/OC/config.plist` with [ProperTree](https://github.com) or OpenCore Configurator and fill in `PlatformInfo > Generic` (`SystemSerialNumber`, `MLB`, `SystemUUID`, and `ROM`).
+   * Open `EFI/OC/config.plist` with [ProperTree](https://github.com/corpnewt/propertree) or OpenCore Configurator and fill in `PlatformInfo > Generic` (`SystemSerialNumber`, `MLB`, `SystemUUID`, and `ROM`).
 2. **Reset NVRAM** on first boot from the OpenCore boot picker.
 
 ### Credits
@@ -132,6 +132,6 @@ Kurulum öncesi BIOS (`F2` tuşu) üzerinden şu ayarların yapıldığından em
 
 ### Kurulum Sonrası Adımlar (Zorunlu!)
 1. **Kendi SMBIOS Seri Numaralarınızı Üretin:**
-   * [GenSMBIOS](https://github.com) aracını indirin ve **`MacBookPro16,2`** modeli için yeni seri numaraları üretin.
-   * `EFI/OC/config.plist` dosyasını [ProperTree](https://github.com) veya OpenCore Configurator ile açıp `PlatformInfo > Generic` altındaki `SystemSerialNumber`, `MLB`, `SystemUUID` ve `ROM` alanlarını kendi bilgilerinizle doldurun.
+   * [GenSMBIOS](https://github.com/corpnewt/gensmbios) aracını indirin ve **`MacBookPro16,2`** modeli için yeni seri numaraları üretin.
+   * `EFI/OC/config.plist` dosyasını [ProperTree](https://github.com/corpnewt/propertree) veya OpenCore Configurator ile açıp `PlatformInfo > Generic` altındaki `SystemSerialNumber`, `MLB`, `SystemUUID` ve `ROM` alanlarını kendi bilgilerinizle doldurun.
 2. İlk açılışta OpenCore menüsünden mutlaka **Reset NVRAM** yapın.

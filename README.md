@@ -1,2 +1,135 @@
-# ASUS-TUF-F15-FX506LHB-macOS-Tahoe-EFI
-Hackintosh OpenCore EFI configuration for ASUS TUF FX506LHB (i5-10300H, Intel UHD 630) on macOS Tahoe.
+# ASUS TUF Gaming F15 (FX506LHB) - macOS Tahoe OpenCore EFI
+
+![macOS](https://shields.io)
+![OpenCore](https://shields.io)
+![SMBIOS](https://shields.io)
+
+[English](#english) | [Türkçe](#türkçe)
+
+---
+
+## English
+
+### Overview
+A tested and working OpenCore EFI configuration for the **ASUS TUF Gaming F15 (FX506LHB)** laptop upgraded with an **Intel Wi-Fi 6E AX210** card, running **macOS Tahoe (26)**.
+
+### Hardware Specifications
+
+| Component | Model / Details | Status |
+| :--- | :--- | :--- |
+| **Laptop Model** | ASUS TUF Gaming F15 (`FX506LHB`) | ✅ Supported |
+| **CPU** | Intel Core i5-10300H (Comet Lake) | ✅ Working |
+| **iGPU** | Intel UHD Graphics 630 | ✅ Working (Full QE/CI) |
+| **dGPU** | NVIDIA GeForce GTX 1650 | ❌ Disabled (`-wegnoegpu`) |
+| **RAM** | 16 GB DDR4 | ✅ Working |
+| **Storage** | Crucial E100 1TB NVMe (`CT1000E100SSD8`) | ✅ Working |
+| **Wi-Fi** | Intel Wi-Fi 6E AX210 (`AirportItlwm`) | ✅ Working |
+| **Bluetooth** | Intel AX210 Bluetooth (`BlueToolFixup` + `IntelBluetoothFirmware`) | ⚠️ Partial / Limited |
+| **Ethernet** | Realtek RTL8111 | ✅ Working |
+| **Audio** | Realtek ALC256 (via `VoodooHDA`) | ✅ Working |
+| **Touchpad** | I2C HID (`VoodooI2C` + `VoodooI2CHID`) | ✅ Working |
+| **Webcam & Mic** | Built-in Camera & Microphone | ⚠️ Mic Works / Cam Slightly Dark |
+
+### System & EFI Details
+* **macOS Version:** macOS Tahoe (26)
+* **OpenCore Version:** `0.9.8` (with updated kexts for Tahoe compatibility)
+* **SMBIOS:** `MacBookPro16,2`
+* **ACPI:** Pre-compiled monolithic SSDT (`MaLd0n.aml`)
+* **Boot Args:** `-v watchdog=0 igfxonln=1 agdpmod=vit9696 -vi2c-force-polling -igfxblr -igfxblt -igfxbls -wegnoegpu itlwm_he=1 -btlfxbeta`
+
+### Working & Non-Working Features
+
+#### ✅ Working
+* **Graphics & Display:** Intel UHD 630 full hardware acceleration, brightness control, and brightness shortcut keys.
+* **Networking:** Wi-Fi via `AirportItlwm` (Intel AX210) and Gigabit Ethernet (`RealtekRTL8111`).
+* **Input & Keyboard:** Trackpad with gestures (`-vi2c-force-polling`), keyboard backlighting, and function/shortcut keys.
+* **Power & Battery:** Accurate battery indicator (`SMCBatteryManager`), CPU power management, and smooth **Sleep / Wake**.
+* **Audio & USB:** Audio output via `VoodooHDA`, built-in microphone, and mapped USB ports (`USBToolBox` + `UTBMap`).
+
+#### ⚠️ Partially Working
+* **Bluetooth:** Basic functionality works via `BlueToolFixup` (`-btlfxbeta`), though some macOS continuity/handoff features may be unstable.
+* **Webcam:** Works in apps, but the image appears slightly dark.
+
+#### ❌ Not Working
+* **NVIDIA GTX 1650:** Explicitly disabled via `-wegnoegpu` boot argument to prevent kernel panics and save battery.
+* **HDMI Output:** Wired directly to the disabled NVIDIA dGPU, so external display output via HDMI is not supported.
+
+### Recommended BIOS Settings
+Before booting, configure the following settings in BIOS (`F2` at startup):
+* **Fast Boot:** `Disabled`
+* **Secure Boot:** `Disabled`
+* **VT-d:** `Disabled`
+* **SATA Mode:** `AHCI`
+
+### Post-Installation (Mandatory!)
+1. **Generate Unique SMBIOS Serials:**
+   * Download [GenSMBIOS](https://github.com) and generate serial numbers for **`MacBookPro16,2`**.
+   * Open `EFI/OC/config.plist` with [ProperTree](https://github.com) or OpenCore Configurator and fill in `PlatformInfo > Generic` (`SystemSerialNumber`, `MLB`, `SystemUUID`, and `ROM`).
+2. **Reset NVRAM** on first boot from the OpenCore boot picker.
+
+### Credits
+* [Acidanthera](https://github.com) for OpenCore and core kexts (`Lilu`, `VirtualSMC`, `WhateverGreen`, etc.).
+* [OpenIntelWireless](https://github.com) for `AirportItlwm` and Intel Bluetooth kexts.
+* [VoodooI2C](https://github.com) & VoodooHDA developers.
+* Olarila (`MaLd0n`) for the monolithic ACPI patch.
+
+---
+
+## Türkçe
+
+### Genel Bakış
+**Intel Wi-Fi 6E AX210** kartına yükseltilmiş **ASUS TUF Gaming F15 (FX506LHB)** dizüstü bilgisayar için hazırlanmış, **macOS Tahoe (26)** üzerinde test edilmiş ve çalışan OpenCore EFI yapılandırmasıdır.
+
+### Donanım Özellikleri
+
+| Bileşen | Model / Detay | Durum |
+| :--- | :--- | :--- |
+| **Laptop Modeli** | ASUS TUF Gaming F15 (`FX506LHB`) | ✅ Uyumlu |
+| **İşlemci (CPU)** | Intel Core i5-10300H (Comet Lake) | ✅ Çalışıyor |
+| **Dahili Grafik (iGPU)** | Intel UHD Graphics 630 | ✅ Çalışıyor (Tam QE/CI) |
+| **Harici Grafik (dGPU)** | NVIDIA GeForce GTX 1650 | ❌ Devre Dışı (`-wegnoegpu`) |
+| **RAM** | 16 GB DDR4 | ✅ Çalışıyor |
+| **Depolama** | Crucial E100 1TB NVMe (`CT1000E100SSD8`) | ✅ Çalışıyor |
+| **Wi-Fi** | Intel Wi-Fi 6E AX210 (`AirportItlwm`) | ✅ Çalışıyor |
+| **Bluetooth** | Intel AX210 Bluetooth (`BlueToolFixup` + `IntelBluetoothFirmware`) | ⚠️ Kısmen Çalışıyor |
+| **Ethernet** | Realtek RTL8111 | ✅ Çalışıyor |
+| **Ses** | Realtek ALC256 (`VoodooHDA` ile) | ✅ Çalışıyor |
+| **Touchpad** | I2C HID (`VoodooI2C` + `VoodooI2CHID`) | ✅ Çalışıyor |
+| **Kamera ve Mikrofon** | Dahili Kamera ve Mikrofon | ⚠️ Mikrofon Sorunsuz / Kamera Biraz Karanlık |
+
+### Sistem ve EFI Detayları
+* **macOS Sürümü:** macOS Tahoe (26)
+* **OpenCore Sürümü:** `0.9.8` (Tahoe uyumlu güncel kext sürümleri ile)
+* **SMBIOS:** `MacBookPro16,2`
+* **ACPI:** Tek parça birleştirilmiş SSDT (`MaLd0n.aml`)
+* **Boot Argümanları:** `-v watchdog=0 igfxonln=1 agdpmod=vit9696 -vi2c-force-polling -igfxblr -igfxblt -igfxbls -wegnoegpu itlwm_he=1 -btlfxbeta`
+
+### Çalışan ve Çalışmayan Özellikler
+
+#### ✅ Çalışanlar
+* **Grafik ve Ekran:** Intel UHD 630 tam donanım hızlandırma, parlaklık ayarı ve parlaklık kısayol tuşları.
+* **Ağ Bağlantısı:** `AirportItlwm` ile Wi-Fi (Intel AX210) ve kablolu Ethernet (`RealtekRTL8111`).
+* **Giriş ve Klavye:** Çoklu dokunmatik touchpad hareketleri (`-vi2c-force-polling`), klavye arka aydınlatması ve kısayol tuşları.
+* **Güç ve Pil:** Doğru pil göstergesi (`SMCBatteryManager`), işlemci güç yönetimi ve sorunsuz **Uyku / Uyanma (Sleep/Wake)**.
+* **Ses ve USB:** `VoodooHDA` üzerinden ses çıkışı, dahili mikrofon ve haritalanmış USB portları (`USBToolBox` + `UTBMap`).
+
+#### ⚠️ Kısmen Çalışanlar
+* **Bluetooth:** `BlueToolFixup` (`-btlfxbeta`) ile temel bağlantılar çalışmaktadır ancak tüm özellikler tam kararlı değildir.
+* **Kamera:** Çalışmaktadır ancak görüntü biraz karanlık görünmektedir.
+
+#### ❌ Çalışmayanlar
+* **NVIDIA GTX 1650:** Sistem kararlılığı ve pil tasarrufu için `-wegnoegpu` argümanı ile devre dışı bırakılmıştır.
+* **HDMI Çıkışı:** Fiziksel olarak devre dışı bırakılan NVIDIA ekran kartına bağlı olduğu için HDMI üzerinden harici görüntü çıkışı çalışmamaktadır.
+
+### Önerilen BIOS Ayarları
+Kurulum öncesi BIOS (`F2` tuşu) üzerinden şu ayarların yapıldığından emin olun:
+* **Fast Boot:** `Disabled`
+* **Secure Boot:** `Disabled`
+* **VT-d:** `Disabled`
+* **SATA Mode:** `AHCI`
+
+### Kurulum Sonrası Adımlar (Zorunlu!)
+1. **Kendi SMBIOS Seri Numaralarınızı Üretin:**
+   * [GenSMBIOS](https://github.com) aracını indirin ve **`MacBookPro16,2`** modeli için yeni seri numaraları üretin.
+   * `EFI/OC/config.plist` dosyasını [ProperTree](https://github.com) veya OpenCore Configurator ile açıp `PlatformInfo > Generic` altındaki `SystemSerialNumber`, `MLB`, `SystemUUID` ve `ROM` alanlarını kendi bilgilerinizle doldurun.
+2. İlk açılışta OpenCore menüsünden mutlaka **Reset NVRAM** yapın.

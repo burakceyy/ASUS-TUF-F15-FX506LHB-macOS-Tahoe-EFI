@@ -62,7 +62,7 @@ Before booting, configure the following settings in BIOS (`F2` at startup):
 
 ### Post-Installation (Mandatory!)
 1. **Generate Unique SMBIOS Serials:**
-   * Download [GenSMBIOS](https://github.com) and generate serial numbers for **`MacBookPro16,2`**.
+   * Download [GenSMBIOS](https://github.com/corpnewt/gensmbios) and generate serial numbers for **`MacBookPro16,2`**.
    * Open `EFI/OC/config.plist` with [ProperTree](https://github.com) or OpenCore Configurator and fill in `PlatformInfo > Generic` (`SystemSerialNumber`, `MLB`, `SystemUUID`, and `ROM`).
 2. **Reset NVRAM** on first boot from the OpenCore boot picker.
 

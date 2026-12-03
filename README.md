@@ -67,9 +67,9 @@ Before booting, configure the following settings in BIOS (`F2` at startup):
 2. **Reset NVRAM** on first boot from the OpenCore boot picker.
 
 ### Credits
-* [Acidanthera](https://github.com) for OpenCore and core kexts (`Lilu`, `VirtualSMC`, `WhateverGreen`, etc.).
-* [OpenIntelWireless](https://github.com) for `AirportItlwm` and Intel Bluetooth kexts.
-* [VoodooI2C](https://github.com) & VoodooHDA developers.
+* [Acidanthera](https://github.com/acidanthera) for OpenCore and core kexts (`Lilu`, `VirtualSMC`, `WhateverGreen`, etc.).
+* [OpenIntelWireless](https://github.com/OpenIntelWireless) for `AirportItlwm` and Intel Bluetooth kexts.
+* [VoodooI2C](https://github.com/VoodooI2C/VoodooI2C) & VoodooHDA developers.
 * Olarila (`MaLd0n`) for the monolithic ACPI patch.
 
 ---

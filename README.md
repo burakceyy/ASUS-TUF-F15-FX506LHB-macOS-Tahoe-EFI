@@ -1,9 +1,5 @@
 # ASUS TUF Gaming F15 (FX506LHB) - macOS Tahoe OpenCore EFI
 
-![macOS](https://shields.io)
-![OpenCore](https://shields.io)
-![SMBIOS](https://shields.io)
-
 [English](#english) | [Türkçe](#türkçe)
 
 ---

@@ -23,6 +23,7 @@ A tested and working OpenCore EFI configuration for the **ASUS TUF Gaming F15 (F
 | **RAM** | 16 GB DDR4 | ✅ Working |
 | **Storage** | Crucial E100 1TB NVMe (`CT1000E100SSD8`) | ✅ Working |
 | **Wi-Fi** | Intel Wi-Fi 6E AX210 (`AirportItlwm`) | ✅ Working |
+| **Stock Wi-Fi & BT** | MediaTek MT7921 (`AirportMtkWlan` + `SimpleMtkBtFw`) | ⏳ Planned (Upcoming Release) |
 | **Bluetooth** | Intel AX210 Bluetooth (`BlueToolFixup` + `IntelBluetoothFirmware`) | ⚠️ Partial / Limited |
 | **Ethernet** | Realtek RTL8111 | ✅ Working |
 | **Audio** | Realtek ALC256 (via `VoodooHDA`) | ✅ Working |
@@ -96,6 +97,7 @@ Before booting, configure the following settings in BIOS (`F2` at startup):
 | **RAM** | 16 GB DDR4 | ✅ Çalışıyor |
 | **Depolama** | Crucial E100 1TB NVMe (`CT1000E100SSD8`) | ✅ Çalışıyor |
 | **Wi-Fi** | Intel Wi-Fi 6E AX210 (`AirportItlwm`) | ✅ Çalışıyor |
+| **Stok Wi-Fi & BT** | MediaTek MT7921 (`AirportMtkWlan` + `SimpleMtkBtFw`) | ⏳ Planlanıyor (Gelecek Sürüm) |
 | **Bluetooth** | Intel AX210 Bluetooth (`BlueToolFixup` + `IntelBluetoothFirmware`) | ⚠️ Kısmen Çalışıyor |
 | **Ethernet** | Realtek RTL8111 | ✅ Çalışıyor |
 | **Ses** | Realtek ALC256 (`VoodooHDA` ile) | ✅ Çalışıyor |

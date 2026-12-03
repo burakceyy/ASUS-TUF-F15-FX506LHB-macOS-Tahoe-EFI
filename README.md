@@ -1,5 +1,9 @@
 # ASUS TUF Gaming F15 (FX506LHB) - macOS Tahoe OpenCore EFI
 
+![macOS](https://shields.io)
+![OpenCore](https://shields.io)
+![SMBIOS](https://shields.io)
+
 [English](#english) | [Türkçe](#türkçe)
 
 ---
@@ -7,7 +11,10 @@
 ## English
 
 ### Overview
-A tested and working OpenCore EFI configuration for the **ASUS TUF Gaming F15 (FX506LHB)** laptop upgraded with an **Intel Wi-Fi 6E AX210** card, running **macOS Tahoe (26)**.
+A tested and working OpenCore EFI configuration for the **ASUS TUF Gaming F15 (FX506LHB)** laptop upgraded with an **Intel Wi-Fi 6E AX210** card, running **macOS Tahoe (26.7.1)**.
+
+### Screenshot
+![About This Mac](Screenshots/about-this-mac.png)
 
 ### Hardware Specifications
 
@@ -27,7 +34,7 @@ A tested and working OpenCore EFI configuration for the **ASUS TUF Gaming F15 (F
 | **Webcam & Mic** | Built-in Camera & Microphone | ⚠️ Mic Works / Cam Slightly Dark |
 
 ### System & EFI Details
-* **macOS Version:** macOS Tahoe (26)
+* **macOS Version:** macOS Tahoe (26.7.1)
 * **OpenCore Version:** `0.9.8` (with updated kexts for Tahoe compatibility)
 * **SMBIOS:** `MacBookPro16,2`
 * **ACPI:** Pre-compiled monolithic SSDT (`MaLd0n.aml`)
@@ -74,7 +81,10 @@ Before booting, configure the following settings in BIOS (`F2` at startup):
 ## Türkçe
 
 ### Genel Bakış
-**Intel Wi-Fi 6E AX210** kartına yükseltilmiş **ASUS TUF Gaming F15 (FX506LHB)** dizüstü bilgisayar için hazırlanmış, **macOS Tahoe (26)** üzerinde test edilmiş ve çalışan OpenCore EFI yapılandırmasıdır.
+**Intel Wi-Fi 6E AX210** kartına yükseltilmiş **ASUS TUF Gaming F15 (FX506LHB)** dizüstü bilgisayar için hazırlanmış, **macOS Tahoe (26.7.1)** üzerinde test edilmiş ve çalışan OpenCore EFI yapılandırmasıdır.
+
+### Ekran Görüntüsü
+![Bu Mac Hakkında](Screenshots/about-this-mac.png)
 
 ### Donanım Özellikleri
 
@@ -94,7 +104,7 @@ Before booting, configure the following settings in BIOS (`F2` at startup):
 | **Kamera ve Mikrofon** | Dahili Kamera ve Mikrofon | ⚠️ Mikrofon Sorunsuz / Kamera Biraz Karanlık |
 
 ### Sistem ve EFI Detayları
-* **macOS Sürümü:** macOS Tahoe (26)
+* **macOS Sürümü:** macOS Tahoe (26.7.1)
 * **OpenCore Sürümü:** `0.9.8` (Tahoe uyumlu güncel kext sürümleri ile)
 * **SMBIOS:** `MacBookPro16,2`
 * **ACPI:** Tek parça birleştirilmiş SSDT (`MaLd0n.aml`)
